@@ -1,14 +1,52 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'home_page.dart';
+import 'i18n.dart';
 import 'theme.dart';
 
-void main() => runApp(const CvApp());
+const _prefKey = 'lang';
 
-class CvApp extends StatelessWidget {
-  const CvApp({super.key});
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences? prefs;
+  try {
+    prefs = await SharedPreferences.getInstance();
+  } catch (_) {
+    // Trình duyệt chặn lưu trữ → vẫn chạy bình thường, chỉ không nhớ lựa chọn.
+  }
+  runApp(CvApp(prefs: prefs, initialLang: _pickInitialLang(prefs)));
+}
 
-  // Link dạng .../my-cv/#experience sẽ mở trang và cuộn tới mục "experience"
+/// Thứ tự ưu tiên: ?lang=en|vi trên link → lựa chọn đã lưu → ngôn ngữ trình duyệt.
+Lang _pickInitialLang(SharedPreferences? prefs) {
+  Lang? parse(String? v) => v == 'en' ? Lang.en : (v == 'vi' ? Lang.vi : null);
+  return parse(Uri.base.queryParameters['lang']) ??
+      parse(prefs?.getString(_prefKey)) ??
+      (PlatformDispatcher.instance.locale.languageCode == 'vi' ? Lang.vi : Lang.en);
+}
+
+class CvApp extends StatefulWidget {
+  const CvApp({super.key, required this.prefs, required this.initialLang});
+  final SharedPreferences? prefs;
+  final Lang initialLang;
+
+  @override
+  State<CvApp> createState() => _CvAppState();
+}
+
+class _CvAppState extends State<CvApp> {
+  late Lang _lang = widget.initialLang;
+
+  void _setLang(Lang lang) {
+    if (lang == _lang) return;
+    setState(() => _lang = lang);
+    widget.prefs?.setString(_prefKey, lang.name);
+  }
+
+  // Link dạng .../#experience sẽ mở trang và cuộn tới mục "experience"
   static Route<void> _route(String? name) => MaterialPageRoute(
         builder: (_) => HomePage(initialSection: (name ?? '').replaceAll('/', '')),
       );
@@ -16,9 +54,11 @@ class CvApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Phan Tiến — Mobile Developer',
+      title: _lang == Lang.vi ? 'Phan Tiến — Mobile Developer' : 'Phan Tien — Mobile Developer',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
+      builder: (context, child) =>
+          LangScope(lang: _lang, onChanged: _setLang, child: child ?? const SizedBox()),
       onGenerateInitialRoutes: (name) => [_route(name)],
       onGenerateRoute: (settings) => _route(settings.name),
     );

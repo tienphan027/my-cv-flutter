@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../data/cv_data.dart';
+import '../i18n.dart';
+import '../data/strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
@@ -11,7 +13,7 @@ class ProjectsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Section(
       number: '04',
-      title: 'Dự án tiêu biểu',
+      title: context.t(S.titleProjects),
       child: ResponsiveGrid(
         maxColumns: 2,
         children: [
@@ -24,7 +26,7 @@ class ProjectsSection extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(p.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 8),
-                  Text(p.blurb, style: const TextStyle(color: AppColors.muted, height: 1.6)),
+                  Text(context.t(p.blurb), style: const TextStyle(color: AppColors.muted, height: 1.6)),
                   const SizedBox(height: 14),
                   Tags(p.tags, secondary: true),
                 ],

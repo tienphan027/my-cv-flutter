@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'data/cv_data.dart';
+import 'data/strings.dart';
+import 'i18n.dart';
 import 'sections/about_section.dart';
 import 'sections/contact_section.dart';
 import 'sections/education_section.dart';
@@ -13,17 +15,17 @@ import 'widgets/common.dart';
 
 class NavItem {
   final String id;
-  final String label;
+  final Tr label;
   const NavItem(this.id, this.label);
 }
 
 const navItems = [
-  NavItem('about', 'Giới thiệu'),
-  NavItem('skills', 'Kỹ năng'),
-  NavItem('experience', 'Kinh nghiệm'),
-  NavItem('projects', 'Dự án'),
-  NavItem('education', 'Học vấn'),
-  NavItem('contact', 'Liên hệ'),
+  NavItem('about', S.navAbout),
+  NavItem('skills', S.navSkills),
+  NavItem('experience', S.navExperience),
+  NavItem('projects', S.navProjects),
+  NavItem('education', S.navEducation),
+  NavItem('contact', S.navContact),
 ];
 
 class HomePage extends StatefulWidget {
@@ -82,7 +84,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final mobile = MediaQuery.sizeOf(context).width < 860;
+    final mobile = MediaQuery.sizeOf(context).width < 960;
 
     return Scaffold(
       endDrawer: mobile
@@ -95,7 +97,7 @@ class _HomePageState extends State<HomePage> {
                     for (final n in navItems)
                       Builder(
                         builder: (ctx) => ListTile(
-                          title: Text(n.label),
+                          title: Text(context.t(n.label)),
                           selected: _active == n.id,
                           selectedColor: AppColors.accent,
                           onTap: () {
@@ -163,17 +165,26 @@ class _NavBar extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            if (mobile)
+            if (mobile) ...[
+              const LangSwitch(),
+              const SizedBox(width: 4),
               IconButton(
                 icon: const Icon(Icons.menu),
                 onPressed: () => Scaffold.of(context).openEndDrawer(),
-              )
-            else
+              ),
+            ] else ...[
               for (final n in navItems)
                 Padding(
                   padding: const EdgeInsets.only(left: 6),
-                  child: _NavLink(label: n.label, active: active == n.id, onTap: () => onTap(n.id)),
+                  child: _NavLink(
+                    label: context.t(n.label),
+                    active: active == n.id,
+                    onTap: () => onTap(n.id),
+                  ),
                 ),
+              const SizedBox(width: 16),
+              const LangSwitch(),
+            ],
           ],
         ),
       ),
@@ -218,9 +229,59 @@ class _Footer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 40),
       decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.border))),
       child: Text(
-        '© ${DateTime.now().year} ${Profile.name} · Built with Flutter Web',
+        '© ${DateTime.now().year} ${Profile.name} · ${context.t(S.builtWith)}',
         textAlign: TextAlign.center,
         style: const TextStyle(color: AppColors.muted, fontSize: 13.5),
+      ),
+    );
+  }
+}
+
+/// Nút chọn ngôn ngữ: [ VI | EN ]
+class LangSwitch extends StatelessWidget {
+  const LangSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final current = context.lang;
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final l in Lang.values)
+            Semantics(
+              button: true,
+              selected: l == current,
+              label: l == Lang.vi ? 'Tiếng Việt' : 'English',
+              child: InkWell(
+                borderRadius: BorderRadius.circular(999),
+                onTap: () => context.setLang(l),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999),
+                    gradient: l == current
+                        ? const LinearGradient(colors: [AppColors.accent, AppColors.accent2])
+                        : null,
+                  ),
+                  child: Text(
+                    l.name.toUpperCase(),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: l == current ? AppColors.bg : AppColors.muted,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

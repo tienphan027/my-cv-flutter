@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../data/cv_data.dart';
+import '../i18n.dart';
+import '../data/strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/reveal.dart';
@@ -20,10 +22,10 @@ class ContactSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <_ContactItem>[
-      const _ContactItem('Email', Profile.email, 'mailto:${Profile.email}'),
+      _ContactItem(context.t(S.email), Profile.email, 'mailto:${Profile.email}'),
       if (Profile.phone.isNotEmpty)
-        _ContactItem('Điện thoại', Profile.phone, 'tel:${Profile.phone.replaceAll(' ', '')}'),
-      const _ContactItem('Địa chỉ', Profile.location),
+        _ContactItem(context.t(S.phone), Profile.phone, 'tel:${Profile.phone.replaceAll(' ', '')}'),
+      _ContactItem(context.t(S.address), context.t(Profile.location)),
       if (Profile.github.isNotEmpty) _ContactItem('GitHub', _stripScheme(Profile.github), Profile.github),
       if (Profile.linkedin.isNotEmpty)
         _ContactItem('LinkedIn', _stripScheme(Profile.linkedin), Profile.linkedin),
@@ -31,7 +33,7 @@ class ContactSection extends StatelessWidget {
 
     return Section(
       number: '06',
-      title: 'Liên hệ',
+      title: context.t(S.titleContact),
       child: Reveal(
         child: Center(
           child: ConstrainedBox(
@@ -40,10 +42,10 @@ class ContactSection extends StatelessWidget {
               padding: const EdgeInsets.all(32),
               child: Column(
                 children: [
-                  const Text(
-                    'Mình đang sẵn sàng cho các cơ hội Mobile Developer mới. Cứ nhắn mình nhé!',
+                  Text(
+                    context.t(S.contactLead),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 18, color: AppColors.muted, height: 1.6),
+                    style: const TextStyle(fontSize: 18, color: AppColors.muted, height: 1.6),
                   ),
                   const SizedBox(height: 24),
                   for (final it in items)
@@ -70,7 +72,7 @@ class ContactSection extends StatelessWidget {
                     ),
                   const SizedBox(height: 24),
                   PillButton(
-                    label: 'Gửi email',
+                    label: context.t(S.sendEmail),
                     primary: true,
                     onTap: () => openUrl('mailto:${Profile.email}'),
                   ),

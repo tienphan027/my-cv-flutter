@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../data/cv_data.dart';
+import '../i18n.dart';
+import '../data/strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/reveal.dart';
@@ -26,7 +28,7 @@ class HeroSection extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Reveal(child: Text('Xin chào, tôi là', style: mono.copyWith(fontSize: 16))),
+                Reveal(child: Text(context.t(S.hello), style: mono.copyWith(fontSize: 16))),
                 const SizedBox(height: 12),
                 Reveal(
                   delay: 100,
@@ -59,9 +61,9 @@ class HeroSection extends StatelessWidget {
                   delay: 300,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 640),
-                    child: const Text(
-                      '${Profile.tagline} · 6+ năm xây dựng ứng dụng cho Y tế số, Vận tải và Thanh toán.',
-                      style: TextStyle(fontSize: 18, color: AppColors.muted, height: 1.6),
+                    child: Text(
+                      '${Profile.tagline} · ${context.t(S.heroLead)}',
+                      style: const TextStyle(fontSize: 18, color: AppColors.muted, height: 1.6),
                     ),
                   ),
                 ),
@@ -72,11 +74,11 @@ class HeroSection extends StatelessWidget {
                     spacing: 12,
                     runSpacing: 12,
                     children: [
-                      PillButton(label: 'Liên hệ', primary: true, onTap: () => onNavigate('contact')),
-                      PillButton(label: 'Xem kinh nghiệm', onTap: () => onNavigate('experience')),
+                      PillButton(label: context.t(S.ctaContact), primary: true, onTap: () => onNavigate('contact')),
+                      PillButton(label: context.t(S.ctaExperience), onTap: () => onNavigate('experience')),
                       if (Profile.cvFile.isNotEmpty)
                         PillButton(
-                          label: 'Tải CV (PDF)',
+                          label: context.t(S.ctaDownloadCv),
                           onTap: () => openUrl(Uri.base.resolve(Profile.cvFile).toString()),
                         ),
                     ],
@@ -103,7 +105,7 @@ class HeroSection extends StatelessWidget {
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.accent)),
                                 const SizedBox(height: 4),
-                                Text(stats[i].label,
+                                Text(context.t(stats[i].label),
                                     style: const TextStyle(fontSize: 13.5, color: AppColors.muted)),
                               ],
                             ),

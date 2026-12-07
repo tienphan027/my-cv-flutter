@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../data/cv_data.dart';
+import '../i18n.dart';
+import '../data/strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/reveal.dart';
@@ -12,7 +14,7 @@ class ExperienceSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Section(
       number: '03',
-      title: 'Kinh nghiệm làm việc',
+      title: context.t(S.titleExperience),
       // Đường kẻ dọc của timeline = viền trái của Container này
       child: Container(
         padding: const EdgeInsets.only(left: 28),
@@ -82,11 +84,11 @@ class _JobCard extends StatelessWidget {
                   Text(job.title, style: const TextStyle(color: AppColors.muted)),
                 ],
               ),
-              Text(job.period, style: mono.copyWith(fontSize: 13.5)),
+              Text(context.t(job.period), style: mono.copyWith(fontSize: 13.5)),
             ],
           ),
           const SizedBox(height: 12),
-          Text(job.description,
+          Text(context.t(job.description),
               style: const TextStyle(color: AppColors.muted, fontStyle: FontStyle.italic, height: 1.6)),
           const SizedBox(height: 8),
           for (final a in job.achievements)
@@ -102,7 +104,7 @@ class _JobCard extends StatelessWidget {
                     decoration: const BoxDecoration(color: AppColors.accent, shape: BoxShape.circle),
                   ),
                   const SizedBox(width: 12),
-                  Expanded(child: Text(a, style: const TextStyle(height: 1.6))),
+                  Expanded(child: Text(context.t(a), style: const TextStyle(height: 1.6))),
                 ],
               ),
             ),

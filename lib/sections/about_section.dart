@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../data/cv_data.dart';
+import '../i18n.dart';
+import '../data/strings.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/reveal.dart';
@@ -12,14 +14,14 @@ class AboutSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Section(
       number: '01',
-      title: 'Giới thiệu',
+      title: context.t(S.titleAbout),
       child: Reveal(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 820),
-              child: const Text(Profile.summary, style: TextStyle(fontSize: 17, height: 1.7)),
+              child: Text(context.t(Profile.summary), style: TextStyle(fontSize: 17, height: 1.7)),
             ),
             const SizedBox(height: 24),
             Wrap(
@@ -34,7 +36,7 @@ class AboutSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(color: AppColors.border),
                     ),
-                    child: Text(f),
+                    child: Text(context.t(f)),
                   ),
               ],
             ),

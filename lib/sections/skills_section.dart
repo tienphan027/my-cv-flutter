@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../data/cv_data.dart';
+import '../i18n.dart';
+import '../data/strings.dart';
 import '../widgets/common.dart';
 
 class SkillsSection extends StatelessWidget {
@@ -10,7 +12,7 @@ class SkillsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Section(
       number: '02',
-      title: 'Kỹ năng',
+      title: context.t(S.titleSkills),
       child: ResponsiveGrid(
         children: [
           for (final s in skills)
@@ -18,7 +20,7 @@ class SkillsSection extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(s.group, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                  Text(context.t(s.group), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 14),
                   Tags(s.items),
                 ],
