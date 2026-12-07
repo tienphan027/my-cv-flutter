@@ -9,5 +9,5 @@
     flutter run -d chrome
 
 ## Deploy
-Push lên nhánh `main` → GitHub Actions (`.github/workflows/deploy.yml`) tự build `flutter build web`
+Push lên nhánh `main` hoặc `master` → GitHub Actions (`.github/workflows/deploy.yml`) tự build `flutter build web`
 và đưa lên GitHub Pages. Nhớ bật Settings → Pages → Source: GitHub Actions.
