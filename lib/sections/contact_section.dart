@@ -21,6 +21,7 @@ class ContactSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final items = <_ContactItem>[
       _ContactItem(context.t(S.email), Profile.email, 'mailto:${Profile.email}'),
       if (Profile.phone.isNotEmpty)
@@ -45,7 +46,7 @@ class ContactSection extends StatelessWidget {
                   Text(
                     context.t(S.contactLead),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 18, color: AppColors.muted, height: 1.6),
+                    style: TextStyle(fontSize: 18, color: pal.muted, height: 1.6),
                   ),
                   const SizedBox(height: 24),
                   for (final it in items)
@@ -56,13 +57,13 @@ class ContactSection extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         spacing: 12,
                         children: [
-                          Text(it.label, style: const TextStyle(color: AppColors.muted)),
+                          Text(it.label, style: TextStyle(color: pal.muted)),
                           InkWell(
                             onTap: it.href == null ? null : () => openUrl(it.href!),
                             child: Text(
                               it.value,
                               style: TextStyle(
-                                color: it.href == null ? AppColors.text : AppColors.accent,
+                                color: it.href == null ? pal.text : pal.accent,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),

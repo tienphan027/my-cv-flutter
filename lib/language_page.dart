@@ -54,6 +54,7 @@ class _LanguagePageState extends State<LanguagePage> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final size = MediaQuery.sizeOf(context);
     final narrow = size.width < 640;
 
@@ -88,13 +89,13 @@ class _LanguagePageState extends State<LanguagePage> with SingleTickerProviderSt
                 return Stack(
                   children: [
                     _Glow(
-                      color: const Color(0x334FD1C5),
+                      color: pal.glow1,
                       size: 520,
                       left: size.width * 0.15 + math.cos(t) * 60,
                       top: size.height * 0.2 + math.sin(t) * 40,
                     ),
                     _Glow(
-                      color: const Color(0x337C83FF),
+                      color: pal.glow2,
                       size: 600,
                       left: size.width * 0.6 + math.sin(t) * 70,
                       top: size.height * 0.45 + math.cos(t) * 50,
@@ -118,18 +119,18 @@ class _LanguagePageState extends State<LanguagePage> with SingleTickerProviderSt
                         width: 84,
                         height: 84,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: LinearGradient(
-                            colors: [AppColors.accent, AppColors.accent2],
+                            colors: [pal.accent, pal.accent2],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
-                          boxShadow: [BoxShadow(color: Color(0x554FD1C5), blurRadius: 40)],
+                          boxShadow: [BoxShadow(color: pal.accentGlow, blurRadius: 40)],
                         ),
-                        child: const Text('PT',
+                        child: Text('PT',
                             style: TextStyle(
-                                fontSize: 30, fontWeight: FontWeight.w800, color: AppColors.bg)),
+                                fontSize: 30, fontWeight: FontWeight.w800, color: pal.onAccent)),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -146,19 +147,19 @@ class _LanguagePageState extends State<LanguagePage> with SingleTickerProviderSt
                       child: ShaderMask(
                         blendMode: BlendMode.srcIn,
                         shaderCallback: (rect) =>
-                            const LinearGradient(colors: [AppColors.accent, AppColors.accent2])
+                            LinearGradient(colors: [pal.accent, pal.accent2])
                                 .createShader(rect),
                         child: Text(Profile.role,
                             style: TextStyle(fontSize: narrow ? 22 : 28, fontWeight: FontWeight.w700)),
                       ),
                     ),
                     const SizedBox(height: 40),
-                    const Reveal(
+                    Reveal(
                       delay: 320,
                       child: Text(
                         'Chọn ngôn ngữ  ·  Choose your language',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 16, color: AppColors.muted, letterSpacing: 0.3),
+                        style: TextStyle(fontSize: 16, color: pal.muted, letterSpacing: 0.3),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -185,6 +186,8 @@ class _LanguagePageState extends State<LanguagePage> with SingleTickerProviderSt
               ),
             ),
           ),
+          // Nút đổi sáng/tối ở góc trên phải (đặt cuối để nằm trên cùng)
+          const Positioned(top: 16, right: 16, child: SafeArea(child: ThemeToggleButton())),
         ],
       ),
     );
@@ -244,6 +247,7 @@ class _LangOptionState extends State<_LangOption> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     const dur = Duration(milliseconds: 380);
     const curve = Curves.easeOutBack;
     final scale = widget.selected ? 1.05 : (widget.dimmed ? 0.95 : (_hover ? 1.02 : 1.0));
@@ -269,15 +273,15 @@ class _LangOptionState extends State<_LangOption> {
                 borderRadius: BorderRadius.circular(22),
                 gradient: LinearGradient(
                   colors: widget.selected
-                      ? const [AppColors.accent, AppColors.accent2]
+                      ? [pal.accent, pal.accent2]
                       : [
-                          _hover ? const Color(0x664FD1C5) : AppColors.border,
-                          _hover ? const Color(0x667C83FF) : AppColors.border,
+                          _hover ? pal.hoverBorder : pal.border,
+                          _hover ? pal.hoverBorder2 : pal.border,
                         ],
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: widget.selected ? const Color(0x554FD1C5) : const Color(0x00000000),
+                    color: widget.selected ? pal.accentGlow : const Color(0x00000000),
                     blurRadius: widget.selected ? 36 : 0,
                     spreadRadius: widget.selected ? 2 : 0,
                   ),
@@ -287,7 +291,7 @@ class _LangOptionState extends State<_LangOption> {
                 duration: dur,
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
                 decoration: BoxDecoration(
-                  color: widget.selected ? const Color(0xFF141C38) : AppColors.bg2,
+                  color: widget.selected ? pal.selectedCard : pal.bg2,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
@@ -300,16 +304,16 @@ class _LangOptionState extends State<_LangOption> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: widget.selected
-                            ? const LinearGradient(colors: [AppColors.accent, AppColors.accent2])
+                            ? LinearGradient(colors: [pal.accent, pal.accent2])
                             : null,
-                        color: widget.selected ? null : const Color(0x14FFFFFF),
+                        color: widget.selected ? null : pal.chip,
                       ),
                       child: Text(
                         widget.code,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
-                          color: widget.selected ? AppColors.bg : AppColors.accent,
+                          color: widget.selected ? pal.onAccent : pal.accent,
                         ),
                       ),
                     ),
@@ -322,7 +326,7 @@ class _LangOptionState extends State<_LangOption> {
                               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
                           const SizedBox(height: 4),
                           Text(widget.subtitle,
-                              style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+                              style: TextStyle(fontSize: 14, color: pal.muted)),
                         ],
                       ),
                     ),
@@ -334,11 +338,11 @@ class _LangOptionState extends State<_LangOption> {
                       child: Container(
                         width: 30,
                         height: 30,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.accent,
+                          color: pal.accent,
                         ),
-                        child: const Icon(Icons.check_rounded, size: 20, color: AppColors.bg),
+                        child: Icon(Icons.check_rounded, size: 20, color: pal.onAccent),
                       ),
                     ),
                   ],
@@ -361,6 +365,7 @@ class _ConfirmButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final visible = lang != null;
     final label = lang == Lang.en ? 'Continue' : 'Tiếp tục';
     const dur = Duration(milliseconds: 400);
@@ -383,8 +388,8 @@ class _ConfirmButton extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 16),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(999),
-                  gradient: const LinearGradient(colors: [AppColors.accent, AppColors.accent2]),
-                  boxShadow: const [BoxShadow(color: Color(0x444FD1C5), blurRadius: 24)],
+                  gradient: LinearGradient(colors: [pal.accent, pal.accent2]),
+                  boxShadow: [BoxShadow(color: pal.accentGlow, blurRadius: 24)],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -402,18 +407,18 @@ class _ConfirmButton extends StatelessWidget {
                       child: Text(
                         label,
                         key: ValueKey(label),
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.bg),
+                        style: TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w700, color: pal.onAccent),
                       ),
                     ),
                     const SizedBox(width: 10),
                     loading
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 18,
                             height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.bg),
+                            child: CircularProgressIndicator(strokeWidth: 2.4, color: pal.onAccent),
                           )
-                        : const Icon(Icons.arrow_forward_rounded, size: 20, color: AppColors.bg),
+                        : Icon(Icons.arrow_forward_rounded, size: 20, color: pal.onAccent),
                   ],
                 ),
               ),

@@ -4,7 +4,7 @@
 - Sửa chữ trên giao diện (menu, nút, tiêu đề): `lib/data/strings.dart`
 - Song ngữ: trang mở đầu cho người xem chọn Tiếng Việt / English (`lib/language_page.dart`); trong trang CV vẫn đổi được bằng nút VI | EN.
   Link có `?lang=en` hoặc `?lang=vi` sẽ bỏ qua trang chọn và mở thẳng CV.
-- Sửa màu sắc: `lib/theme.dart`
+- Sửa màu sắc: `lib/theme.dart` (`AppPalette.dark` = giao diện tối, `AppPalette.light` = giao diện sáng)
 - Mỗi section là 1 widget trong `lib/sections/`
 
 ## Chạy local

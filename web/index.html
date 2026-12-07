@@ -10,6 +10,10 @@
     html, body { margin: 0; height: 100%; background: #0b1020; }
     #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
       color: #4fd1c5; font: 600 16px system-ui, sans-serif; }
+    @media (prefers-color-scheme: light) {
+      html, body { background: #f6f7fb; }
+      #loading { color: #0d9488; }
+    }
   </style>
 </head>
 <body>

@@ -84,12 +84,13 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final mobile = MediaQuery.sizeOf(context).width < 960;
 
     return Scaffold(
       endDrawer: mobile
           ? Drawer(
-              backgroundColor: AppColors.bg2,
+              backgroundColor: pal.bg2,
               child: SafeArea(
                 child: ListView(
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -99,7 +100,7 @@ class _HomePageState extends State<HomePage> {
                         builder: (ctx) => ListTile(
                           title: Text(context.t(n.label)),
                           selected: _active == n.id,
-                          selectedColor: AppColors.accent,
+                          selectedColor: pal.accent,
                           onTap: () {
                             Navigator.of(ctx).pop();
                             scrollTo(n.id);
@@ -145,27 +146,30 @@ class _NavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Container(
       height: 64,
-      decoration: const BoxDecoration(
-        color: AppColors.bg,
-        border: Border(bottom: BorderSide(color: AppColors.border)),
+      decoration: BoxDecoration(
+        color: pal.bg,
+        border: Border(bottom: BorderSide(color: pal.border)),
       ),
       child: MaxWidth(
         child: Row(
           children: [
             InkWell(
               onTap: () => onTap('hero'),
-              child: const Text.rich(
+              child: Text.rich(
                 TextSpan(
                   text: 'PT',
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-                  children: [TextSpan(text: '.', style: TextStyle(color: AppColors.accent))],
+                  children: [TextSpan(text: '.', style: TextStyle(color: pal.accent))],
                 ),
               ),
             ),
             const Spacer(),
             if (mobile) ...[
+              const ThemeToggleButton(),
+              const SizedBox(width: 8),
               const LangSwitch(),
               const SizedBox(width: 4),
               IconButton(
@@ -183,6 +187,8 @@ class _NavBar extends StatelessWidget {
                   ),
                 ),
               const SizedBox(width: 16),
+              const ThemeToggleButton(),
+              const SizedBox(width: 8),
               const LangSwitch(),
             ],
           ],
@@ -200,6 +206,7 @@ class _NavLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(999),
@@ -207,12 +214,12 @@ class _NavLink extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
-          color: active ? AppColors.accent : Colors.transparent,
+          color: active ? pal.accent : Colors.transparent,
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(
           label,
-          style: TextStyle(fontSize: 14.5, color: active ? AppColors.bg : AppColors.muted),
+          style: TextStyle(fontSize: 14.5, color: active ? pal.onAccent : pal.muted),
         ),
       ),
     );
@@ -224,14 +231,15 @@ class _Footer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 40),
-      decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.border))),
+      decoration: BoxDecoration(border: Border(top: BorderSide(color: pal.border))),
       child: Text(
         '© ${DateTime.now().year} ${Profile.name} · ${context.t(S.builtWith)}',
         textAlign: TextAlign.center,
-        style: const TextStyle(color: AppColors.muted, fontSize: 13.5),
+        style: TextStyle(color: pal.muted, fontSize: 13.5),
       ),
     );
   }
@@ -243,12 +251,13 @@ class LangSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final current = context.lang;
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: pal.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -267,7 +276,7 @@ class LangSwitch extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(999),
                     gradient: l == current
-                        ? const LinearGradient(colors: [AppColors.accent, AppColors.accent2])
+                        ? LinearGradient(colors: [pal.accent, pal.accent2])
                         : null,
                   ),
                   child: Text(
@@ -275,7 +284,7 @@ class LangSwitch extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: l == current ? AppColors.bg : AppColors.muted,
+                      color: l == current ? pal.onAccent : pal.muted,
                     ),
                   ),
                 ),

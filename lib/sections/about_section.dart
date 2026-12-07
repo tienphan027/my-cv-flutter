@@ -12,6 +12,7 @@ class AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Section(
       number: '01',
       title: context.t(S.titleAbout),
@@ -32,9 +33,9 @@ class AboutSection extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.card,
+                      color: pal.card,
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: pal.border),
                     ),
                     child: Text(context.t(f)),
                   ),

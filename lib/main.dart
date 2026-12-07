@@ -9,6 +9,7 @@ import 'language_page.dart';
 import 'theme.dart';
 
 const _prefKey = 'lang';
+const _themeKey = 'theme';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,6 +42,20 @@ class CvApp extends StatefulWidget {
 class _CvAppState extends State<CvApp> {
   late Lang _lang = widget.initialLang;
 
+  /// Lựa chọn đã lưu → nếu chưa có thì theo cài đặt sáng/tối của máy.
+  late ThemeMode _themeMode = switch (widget.prefs?.getString(_themeKey)) {
+    'light' => ThemeMode.light,
+    'dark' => ThemeMode.dark,
+    _ => ThemeMode.system,
+  };
+
+  void _toggleTheme() {
+    final systemDark = PlatformDispatcher.instance.platformBrightness == Brightness.dark;
+    final isDark = _themeMode == ThemeMode.dark || (_themeMode == ThemeMode.system && systemDark);
+    setState(() => _themeMode = isDark ? ThemeMode.light : ThemeMode.dark);
+    widget.prefs?.setString(_themeKey, isDark ? 'light' : 'dark');
+  }
+
   void _setLang(Lang lang) {
     if (lang == _lang) return;
     setState(() => _lang = lang);
@@ -66,9 +81,14 @@ class _CvAppState extends State<CvApp> {
     return MaterialApp(
       title: _lang == Lang.vi ? 'Phan Tiến — Mobile Developer' : 'Phan Tien — Mobile Developer',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      builder: (context, child) =>
-          LangScope(lang: _lang, onChanged: _setLang, child: child ?? const SizedBox()),
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: _themeMode,
+      themeAnimationDuration: const Duration(milliseconds: 450),
+      builder: (context, child) => ThemeToggleScope(
+        onToggle: _toggleTheme,
+        child: LangScope(lang: _lang, onChanged: _setLang, child: child ?? const SizedBox()),
+      ),
       onGenerateInitialRoutes: _initialRoutes,
       onGenerateRoute: (settings) => _route(settings.name),
     );

@@ -11,6 +11,7 @@ class EducationSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Section(
       number: '05',
       title: context.t(S.titleEducation),
@@ -22,11 +23,11 @@ class EducationSection extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(context.t(e.period), style: mono.copyWith(fontSize: 13.5)),
+                  Text(context.t(e.period), style: monoOf(pal).copyWith(fontSize: 13.5)),
                   const SizedBox(height: 8),
                   Text(context.t(e.school), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
-                  Text(context.t(e.major), style: const TextStyle(color: AppColors.muted)),
+                  Text(context.t(e.major), style: TextStyle(color: pal.muted)),
                 ],
               ),
             ),

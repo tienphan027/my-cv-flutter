@@ -11,6 +11,7 @@ class ProjectsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Section(
       number: '04',
       title: context.t(S.titleProjects),
@@ -22,11 +23,11 @@ class ProjectsSection extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(p.org, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                  Text(p.org, style: TextStyle(fontSize: 13, color: pal.muted)),
                   const SizedBox(height: 4),
                   Text(p.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 8),
-                  Text(context.t(p.blurb), style: const TextStyle(color: AppColors.muted, height: 1.6)),
+                  Text(context.t(p.blurb), style: TextStyle(color: pal.muted, height: 1.6)),
                   const SizedBox(height: 14),
                   Tags(p.tags, secondary: true),
                 ],

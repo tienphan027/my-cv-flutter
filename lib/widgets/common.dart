@@ -34,6 +34,7 @@ class Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final small = MediaQuery.sizeOf(context).width < 600;
     return Padding(
       padding: EdgeInsets.symmetric(vertical: small ? 56 : 90),
@@ -44,7 +45,7 @@ class Section extends StatelessWidget {
             Reveal(
               child: Row(
                 children: [
-                  Text(number, style: mono.copyWith(fontSize: 16)),
+                  Text(number, style: monoOf(pal).copyWith(fontSize: 16)),
                   const SizedBox(width: 14),
                   Flexible(
                     child: Text(title,
@@ -54,7 +55,7 @@ class Section extends StatelessWidget {
                   Expanded(
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Container(height: 1, width: 300, color: AppColors.border),
+                      child: Container(height: 1, width: 300, color: pal.border),
                     ),
                   ),
                 ],
@@ -84,6 +85,7 @@ class _AppCardState extends State<AppCard> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
@@ -92,9 +94,9 @@ class _AppCardState extends State<AppCard> {
         transform: Matrix4.translationValues(0, _hover ? -3 : 0, 0),
         padding: widget.padding,
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: pal.card,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _hover ? const Color(0x664FD1C5) : AppColors.border),
+          border: Border.all(color: _hover ? pal.hoverBorder : pal.border),
         ),
         child: widget.child,
       ),
@@ -109,13 +111,14 @@ class Tag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = secondary ? const Color(0xFFB3B7FF) : AppColors.accent;
+    final pal = context.pal;
+    final fg = secondary ? pal.tag2Fg : pal.accent;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: secondary ? 10 : 12, vertical: secondary ? 3 : 5),
       decoration: BoxDecoration(
-        color: secondary ? const Color(0x1A7C83FF) : const Color(0x1A4FD1C5),
+        color: secondary ? pal.tag2Bg : pal.accentSoft,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: secondary ? const Color(0x407C83FF) : const Color(0x404FD1C5)),
+        border: Border.all(color: secondary ? pal.tag2Line : pal.accentLine),
       ),
       child: Text(label, style: TextStyle(fontSize: secondary ? 12.5 : 13.5, color: fg)),
     );
@@ -146,6 +149,7 @@ class PillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final radius = BorderRadius.circular(999);
     return Material(
       color: Colors.transparent,
@@ -157,15 +161,15 @@ class PillButton extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: radius,
             gradient: primary
-                ? const LinearGradient(colors: [AppColors.accent, AppColors.accent2])
+                ? LinearGradient(colors: [pal.accent, pal.accent2])
                 : null,
-            border: primary ? null : Border.all(color: AppColors.border),
+            border: primary ? null : Border.all(color: pal.border),
           ),
           child: Text(
             label,
             style: TextStyle(
               fontWeight: FontWeight.w600,
-              color: primary ? AppColors.bg : AppColors.text,
+              color: primary ? pal.onAccent : pal.text,
             ),
           ),
         ),

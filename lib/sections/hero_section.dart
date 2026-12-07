@@ -13,6 +13,7 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final size = MediaQuery.sizeOf(context);
     final small = size.width < 600;
     final statWidth = small ? (size.width - 40 - 16) / 2 : 180.0;
@@ -28,7 +29,7 @@ class HeroSection extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Reveal(child: Text(context.t(S.hello), style: mono.copyWith(fontSize: 16))),
+                Reveal(child: Text(context.t(S.hello), style: monoOf(pal).copyWith(fontSize: 16))),
                 const SizedBox(height: 12),
                 Reveal(
                   delay: 100,
@@ -48,7 +49,7 @@ class HeroSection extends StatelessWidget {
                   child: ShaderMask(
                     blendMode: BlendMode.srcIn,
                     shaderCallback: (rect) =>
-                        const LinearGradient(colors: [AppColors.accent, AppColors.accent2])
+                        LinearGradient(colors: [pal.accent, pal.accent2])
                             .createShader(rect),
                     child: Text(
                       Profile.role,
@@ -63,7 +64,7 @@ class HeroSection extends StatelessWidget {
                     constraints: const BoxConstraints(maxWidth: 640),
                     child: Text(
                       '${Profile.tagline} · ${context.t(S.heroLead)}',
-                      style: const TextStyle(fontSize: 18, color: AppColors.muted, height: 1.6),
+                      style: TextStyle(fontSize: 18, color: pal.muted, height: 1.6),
                     ),
                   ),
                 ),
@@ -102,13 +103,13 @@ class HeroSection extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(stats[i].value,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 28,
                                         fontWeight: FontWeight.w700,
-                                        color: AppColors.accent)),
+                                        color: pal.accent)),
                                 const SizedBox(height: 4),
                                 Text(context.t(stats[i].label),
-                                    style: const TextStyle(fontSize: 13.5, color: AppColors.muted)),
+                                    style: TextStyle(fontSize: 13.5, color: pal.muted)),
                               ],
                             ),
                           ),
