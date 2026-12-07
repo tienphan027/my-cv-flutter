@@ -10,8 +10,8 @@ class Profile {
   static const email = 'tienphan027@gmail.com';
 
   /// Đang để trống vì trang sẽ public. Muốn hiện thì điền, ví dụ: '0388 xxx xxx'
-  static const phone = '';
-  static const github = ''; // ví dụ: 'https://github.com/username'
+  static const phone = '0388 001 401';
+  static const github = 'https://github.com/tienphan027';
   static const linkedin = ''; // ví dụ: 'https://linkedin.com/in/username'
 
   /// Đặt file PDF vào thư mục web/ rồi ghi tên file vào đây, ví dụ: 'Phan_Tien_CV.pdf'

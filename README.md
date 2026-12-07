@@ -2,7 +2,8 @@
 
 - Sửa nội dung CV: `lib/data/cv_data.dart` (mỗi đoạn viết dạng `Tr('tiếng Việt', 'English')`)
 - Sửa chữ trên giao diện (menu, nút, tiêu đề): `lib/data/strings.dart`
-- Song ngữ: nút VI | EN trên thanh menu; link `?lang=en` hoặc `?lang=vi` để mở sẵn một ngôn ngữ
+- Song ngữ: trang mở đầu cho người xem chọn Tiếng Việt / English (`lib/language_page.dart`); trong trang CV vẫn đổi được bằng nút VI | EN.
+  Link có `?lang=en` hoặc `?lang=vi` sẽ bỏ qua trang chọn và mở thẳng CV.
 - Sửa màu sắc: `lib/theme.dart`
 - Mỗi section là 1 widget trong `lib/sections/`
 

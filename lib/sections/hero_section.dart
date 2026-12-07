@@ -76,6 +76,8 @@ class HeroSection extends StatelessWidget {
                     children: [
                       PillButton(label: context.t(S.ctaContact), primary: true, onTap: () => onNavigate('contact')),
                       PillButton(label: context.t(S.ctaExperience), onTap: () => onNavigate('experience')),
+                      if (Profile.github.isNotEmpty)
+                        PillButton(label: 'GitHub', onTap: () => openUrl(Profile.github)),
                       if (Profile.cvFile.isNotEmpty)
                         PillButton(
                           label: context.t(S.ctaDownloadCv),

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'home_page.dart';
 import 'i18n.dart';
+import 'language_page.dart';
 import 'theme.dart';
 
 const _prefKey = 'lang';
@@ -51,6 +52,15 @@ class _CvAppState extends State<CvApp> {
         builder: (_) => HomePage(initialSection: (name ?? '').replaceAll('/', '')),
       );
 
+  /// Mặc định mở trang chọn ngôn ngữ trước.
+  /// Bỏ qua trang này nếu link đã ghi sẵn ngôn ngữ (?lang=en) hoặc trỏ thẳng tới 1 mục (#experience).
+  static List<Route<dynamic>> _initialRoutes(String name) {
+    final section = name.replaceAll('/', '');
+    final langInUrl = Uri.base.queryParameters.containsKey('lang');
+    if (section.isNotEmpty || langInUrl) return [_route(name)];
+    return [MaterialPageRoute<void>(builder: (_) => const LanguagePage())];
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -59,7 +69,7 @@ class _CvAppState extends State<CvApp> {
       theme: buildTheme(),
       builder: (context, child) =>
           LangScope(lang: _lang, onChanged: _setLang, child: child ?? const SizedBox()),
-      onGenerateInitialRoutes: (name) => [_route(name)],
+      onGenerateInitialRoutes: _initialRoutes,
       onGenerateRoute: (settings) => _route(settings.name),
     );
   }
