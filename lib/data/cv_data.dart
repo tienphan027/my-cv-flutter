@@ -18,11 +18,11 @@ class Profile {
   static const cvFile = '';
 
   static const summary = Tr(
-    'Mobile Developer với 6+ năm kinh nghiệm trên Flutter, React Native và Native Android/iOS '
+    'Mobile Developer với 7+ năm kinh nghiệm trên Flutter, React Native và Native Android/iOS '
         '(thành thạo Dart, Kotlin, Java). Đã xây dựng các ứng dụng quy mô lớn cho Digital Health (IoMT), '
         'Logistics, Vận tải và Thanh toán, phục vụ hàng chục nghìn người dùng mỗi ngày. Chuyên sâu Clean '
         'Architecture, tích hợp phần cứng (BLE/NFC/Wi-Fi), cổng thanh toán và gọi thoại thời gian thực (VoIP).',
-    'Mobile Developer with 6+ years of experience across Flutter, React Native and Native Android/iOS '
+    'Mobile Developer with 7+ years of experience across Flutter, React Native and Native Android/iOS '
         '(proficient in Dart, Kotlin and Java). Proven track record building scalable applications for '
         'Digital Health (IoMT), Logistics, Transportation and Payment systems serving tens of thousands of '
         'daily active users. Specialized in Clean Architecture, hardware integration (BLE/NFC/Wi-Fi), payment '
@@ -44,8 +44,7 @@ class Stat {
 }
 
 const stats = [
-  Stat('6+', Tr('Năm kinh nghiệm', 'Years of experience')),
-  Stat('5', Tr('Công ty', 'Companies')),
+  Stat('7+', Tr('Năm kinh nghiệm', 'Years of experience')),
   Stat('10+', Tr('Loại thiết bị y tế tích hợp', 'Medical device types integrated')),
   Stat('99.8%', Tr.same('Crash-free rate')),
 ];

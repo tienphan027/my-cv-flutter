@@ -43,12 +43,6 @@ class ContactSection extends StatelessWidget {
               padding: const EdgeInsets.all(32),
               child: Column(
                 children: [
-                  Text(
-                    context.t(S.contactLead),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 18, color: pal.muted, height: 1.6),
-                  ),
-                  const SizedBox(height: 24),
                   for (final it in items)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),

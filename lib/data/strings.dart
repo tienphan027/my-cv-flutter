@@ -13,8 +13,8 @@ class S {
   // Hero
   static const hello = Tr('Xin chào, tôi là', "Hi, I'm");
   static const heroLead = Tr(
-    '6+ năm xây dựng ứng dụng cho Y tế số, Vận tải và Thanh toán.',
-    '6+ years building apps for Digital Health, Transportation and Payments.',
+    '7+ năm xây dựng ứng dụng cho Y tế số, Vận tải và Thanh toán.',
+    '7+ years building apps for Digital Health, Transportation and Payments.',
   );
   static const ctaContact = Tr('Liên hệ', 'Contact me');
   static const ctaExperience = Tr('Xem kinh nghiệm', 'View experience');
@@ -29,10 +29,6 @@ class S {
   static const titleContact = Tr('Liên hệ', 'Get in touch');
 
   // Liên hệ
-  static const contactLead = Tr(
-    'Mình đang sẵn sàng cho các cơ hội Mobile Developer mới. Cứ nhắn mình nhé!',
-    "I'm open to new Mobile Developer opportunities. Feel free to reach out!",
-  );
   static const email = Tr.same('Email');
   static const phone = Tr('Điện thoại', 'Phone');
   static const address = Tr('Địa chỉ', 'Location');
