@@ -1,0 +1,227 @@
+import 'package:flutter/material.dart';
+
+import 'data/cv_data.dart';
+import 'sections/about_section.dart';
+import 'sections/contact_section.dart';
+import 'sections/education_section.dart';
+import 'sections/experience_section.dart';
+import 'sections/hero_section.dart';
+import 'sections/projects_section.dart';
+import 'sections/skills_section.dart';
+import 'theme.dart';
+import 'widgets/common.dart';
+
+class NavItem {
+  final String id;
+  final String label;
+  const NavItem(this.id, this.label);
+}
+
+const navItems = [
+  NavItem('about', 'Giới thiệu'),
+  NavItem('skills', 'Kỹ năng'),
+  NavItem('experience', 'Kinh nghiệm'),
+  NavItem('projects', 'Dự án'),
+  NavItem('education', 'Học vấn'),
+  NavItem('contact', 'Liên hệ'),
+];
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key, this.initialSection = ''});
+  final String initialSection;
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _scroll = ScrollController();
+
+  // Mỗi section có một key (tương đương id="..." bên HTML) để cuộn tới đúng chỗ
+  final Map<String, GlobalKey> _keys = {
+    'hero': GlobalKey(),
+    for (final n in navItems) n.id: GlobalKey(),
+  };
+  String _active = 'hero';
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_updateActive);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_keys.containsKey(widget.initialSection)) scrollTo(widget.initialSection);
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void scrollTo(String id) {
+    final ctx = _keys[id]?.currentContext;
+    if (ctx == null) return;
+    Scrollable.ensureVisible(
+      ctx,
+      duration: const Duration(milliseconds: 700),
+      curve: Curves.easeInOutCubic,
+    );
+  }
+
+  /// Tô sáng mục menu ứng với section đang xem
+  void _updateActive() {
+    var current = 'hero';
+    for (final e in _keys.entries) {
+      final box = e.value.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.attached) continue;
+      if (box.localToGlobal(Offset.zero).dy <= 200) current = e.key;
+    }
+    if (current != _active) setState(() => _active = current);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mobile = MediaQuery.sizeOf(context).width < 860;
+
+    return Scaffold(
+      endDrawer: mobile
+          ? Drawer(
+              backgroundColor: AppColors.bg2,
+              child: SafeArea(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  children: [
+                    for (final n in navItems)
+                      Builder(
+                        builder: (ctx) => ListTile(
+                          title: Text(n.label),
+                          selected: _active == n.id,
+                          selectedColor: AppColors.accent,
+                          onTap: () {
+                            Navigator.of(ctx).pop();
+                            scrollTo(n.id);
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            )
+          : null,
+      body: Column(
+        children: [
+          _NavBar(active: _active, mobile: mobile, onTap: scrollTo),
+          Expanded(
+            child: SingleChildScrollView(
+              controller: _scroll,
+              child: Column(
+                children: [
+                  HeroSection(key: _keys['hero'], onNavigate: scrollTo),
+                  AboutSection(key: _keys['about']),
+                  SkillsSection(key: _keys['skills']),
+                  ExperienceSection(key: _keys['experience']),
+                  ProjectsSection(key: _keys['projects']),
+                  EducationSection(key: _keys['education']),
+                  ContactSection(key: _keys['contact']),
+                  const _Footer(),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NavBar extends StatelessWidget {
+  const _NavBar({required this.active, required this.mobile, required this.onTap});
+  final String active;
+  final bool mobile;
+  final void Function(String id) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 64,
+      decoration: const BoxDecoration(
+        color: AppColors.bg,
+        border: Border(bottom: BorderSide(color: AppColors.border)),
+      ),
+      child: MaxWidth(
+        child: Row(
+          children: [
+            InkWell(
+              onTap: () => onTap('hero'),
+              child: const Text.rich(
+                TextSpan(
+                  text: 'PT',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                  children: [TextSpan(text: '.', style: TextStyle(color: AppColors.accent))],
+                ),
+              ),
+            ),
+            const Spacer(),
+            if (mobile)
+              IconButton(
+                icon: const Icon(Icons.menu),
+                onPressed: () => Scaffold.of(context).openEndDrawer(),
+              )
+            else
+              for (final n in navItems)
+                Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: _NavLink(label: n.label, active: active == n.id, onTap: () => onTap(n.id)),
+                ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NavLink extends StatelessWidget {
+  const _NavLink({required this.label, required this.active, required this.onTap});
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+        decoration: BoxDecoration(
+          color: active ? AppColors.accent : Colors.transparent,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(fontSize: 14.5, color: active ? AppColors.bg : AppColors.muted),
+        ),
+      ),
+    );
+  }
+}
+
+class _Footer extends StatelessWidget {
+  const _Footer();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 40),
+      decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.border))),
+      child: Text(
+        '© ${DateTime.now().year} ${Profile.name} · Built with Flutter Web',
+        textAlign: TextAlign.center,
+        style: const TextStyle(color: AppColors.muted, fontSize: 13.5),
+      ),
+    );
+  }
+}
